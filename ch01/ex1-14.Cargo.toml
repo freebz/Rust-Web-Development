@@ -1,0 +1,10 @@
+# 코드 1-14 minimal-warp 예제용 Cargo.toml
+
+[package]
+name = "minimal-reqwest"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.2", features = ["full"] }
+warp = "0.3"
