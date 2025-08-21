@@ -1,0 +1,10 @@
+# 코드 2-26 Tokio와 Warp가 추가된 Cargo.toml 파일
+
+[package]
+name = "ch_02"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.2", features = ["full"] }
+warp = "0.3"

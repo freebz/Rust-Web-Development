@@ -1,0 +1,8 @@
+코드 2-5 첫 번째 컴파일 에러
+
+  --> src/main.rs:27:20
+   |
+27 |     let question = Question::new(
+   |                    ^^^^^^^^^^^^^
+28 |         "1",
+   |         --- expected `QuestionId`, found `&str`

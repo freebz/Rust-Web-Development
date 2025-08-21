@@ -1,0 +1,10 @@
+코드 2-12 벡터 대신 배열을 반환해 생긴 에러
+
+error[E0308]: mismatched types
+    --> src/main.rs:25:9
+        |
+     25 |         ["faq".to_string()]
+        |         ^^^^^^^^^^^^^^^^^^^ expected `Option<Vec<String>>`, found `[String; 1]`
+        |
+    = note: expected enum `Option<Vec<String>>`
+              found array `[String; 1]`

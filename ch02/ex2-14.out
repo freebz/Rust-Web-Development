@@ -1,0 +1,16 @@
+코드 2-14 트레이트 구현을 누락해 생긴 마지막 에러
+
+error[E0277]: `Question` doesn't implement `std::fmt::Display`
+  --> src/main.rs:27:20
+   |
+27 |     println!("{}", question);
+   |               --   ^^^^^^^^ `Question` cannot be formatted with the default formatter
+   |               |
+   |               required by this formatting parameter
+   |
+   = help: the trait `std::fmt::Display` is not implemented for `Question`
+   = note: in format strings you may be able to use `{:?}` (or {:#?} for pretty-print) instead
+   = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `println` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `ch_02` (bin "ch_02") due to 1 previous error
