@@ -1,0 +1,3 @@
+# 코드 3-12 서버에서 JSON 응답
+
+{"id":"1","title":"First Question","content":"Content of question","tags":["faq"]}

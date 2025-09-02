@@ -1,0 +1,6 @@
+# 코드 3-6 프로젝트에 Serde 추가하기
+
+...
+[dependencies]
+...
+serde = { version = "1.0", features = ["derive"] }

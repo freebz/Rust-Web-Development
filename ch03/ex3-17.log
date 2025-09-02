@@ -1,0 +1,5 @@
+# 코드 3-17 서버에서 보이는 curl 요청의 에러 응답
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running `target/debug/ch_03`
+Rejection(CorsForbidden(HeaderNotAllowed))
