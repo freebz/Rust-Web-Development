@@ -1,0 +1,10 @@
+// 코드 4-8 예제 질문을 넣은 question.json 파일 만들기
+
+{ 
+    "1" : {
+        "id": "1",
+        "title": "How?",
+        "content": "Please help!",
+        "tags": ["general"]  
+    }
+}

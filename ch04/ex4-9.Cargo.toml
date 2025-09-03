@@ -1,0 +1,7 @@
+# 코드 4-9 Serde JSON 라이브러리 추가하기
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.2", features = ["full"] }
+warp = "0.3"
+serde_json = "1.0"
