@@ -1,0 +1,9 @@
+# 코드 5-18 handle-errors/Cargo.toml에 Warp를 종속성으로 추가
+
+[package]
+name = "handle-errors"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+warp = "0.3"

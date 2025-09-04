@@ -1,0 +1,16 @@
+# 코드 6-2 Cargo.toml에 로그 종속성 추가
+
+[package]
+name = "practical-rust-book"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.2", features = ["full"] }
+warp = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# 로컬 가져오기에서는 버전 숫자는 빼도 된다
+handle-errors = { path = "handle-errors" }
+log = "0.4"
+env_logger = "0.9"

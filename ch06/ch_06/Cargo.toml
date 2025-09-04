@@ -1,0 +1,20 @@
+# 코드 6-25 Tracing 크레이트로 수정한 Cargo.toml
+
+[package]
+name = "practical-rust-book"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.2", features = ["full"] }
+warp = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# 로컬 가져오기에서는 버전 숫자는 빼도 된다
+handle-errors = { path = "handle-errors" }
+#log = "0.4"
+#env_logger = "0.9"
+#log4rs = "1.0"
+uuid = { version = "0.8", features = ["v4"] }
+tracing = { version = "0.1", features = ["log"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

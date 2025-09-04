@@ -1,0 +1,17 @@
+# 코드 6-10 프로젝트 루트 디렉터리에 위치한 log4rs.yaml 설정 파일
+
+refresh_rate: 30 seconds
+appenders:
+    stdout:
+        kind: console
+    file:
+        kind: file
+        path: "stderr.log"
+        encoder:
+            pattern: "{d} - {m}{n}"
+root:
+    level: info
+    appenders:
+        - stdout
+        - file
+        
