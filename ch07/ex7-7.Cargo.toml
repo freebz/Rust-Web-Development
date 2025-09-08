@@ -1,0 +1,13 @@
+# 코드 7-7 SQLx 종속성을 Cargo.toml에 추가하기
+
+[package]
+name = "practical-rust-book"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+...
+sqlx = { version = "0.5", features = ["runtime-tokio-rustls", "migrate", "postgres"] }
+log = "0.4"
+log4rs = "1.0"
+env_logger = "0.9"

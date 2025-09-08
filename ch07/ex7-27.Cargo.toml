@@ -1,0 +1,11 @@
+# 코드 7-27 handle-errors 종속성에 Tracing 라이브러리 추가하기
+
+[package]
+name = "handle-errors"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+warp = "0.3"
+tracing = { version = "0.1", features = ["log"] }
+#sqlx = { version = "0.5", features = ["runtime-tokio-rustls"] }
