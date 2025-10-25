@@ -1,0 +1,12 @@
+# 코드 9-19 프로젝트에 chrono 추가하기
+
+[package]
+name = "practical-rust-book"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+...
+rust-argon2 = "1.0"
+paseto = "2.0"
+chrono = "0.4.19"
