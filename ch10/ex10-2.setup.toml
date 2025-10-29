@@ -1,0 +1,7 @@
+# 코드 10-2 프로젝트 루트 폴더에 setup.toml 추가하기
+
+log_level = "warn"
+database_host = "localhost"
+database_port = 5432
+database_name = "rustwebdev"
+port = 8080

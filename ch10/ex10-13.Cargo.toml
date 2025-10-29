@@ -1,0 +1,12 @@
+# 코드 10-13 빌드 종속성에 platforms를 추가하기
+
+[package]
+name = "rust-web-dev"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+...
+
+[build-dependencies]
+platforms = "2.0.0"
