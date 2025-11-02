@@ -1,0 +1,12 @@
+# 코드 11-8 Cargo.toml 파일의 mock-server 추가하기
+
+[package]
+name = "rust-web-dev"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+handle-errors = { path = "handle-errors", version = "0.1.0" }
+mock-server = { path = "mock-server", version = "0.1.0" }
+warp = "0.3"
+...

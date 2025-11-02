@@ -1,0 +1,70 @@
+// 코드 11-11 check_profanity 테스트에서 모의 서버 사용하기
+
+pub async fn check_profanity(content: String) ->
+    Result<String, handle_errors::Error>
+{
+    // ENV VARIABLE이 설정되었는지 main.rs에서 이미 확인했다
+    // 그러니 여기에서는 unwrap()을 해도 안전하다
+    let api_key = env::var("BAD_WORDS_API_KEY").unwrap();
+    let api_layer_url = env::var("API_LAYER_URL")
+        .expect("APILAYER URL NOT SET");
+
+    let retry_policy = ExponentialBackoff::builder().build_with_max_retries(3);
+    
+    let client = ClientBuilder::new(reqwest::Client::new())
+    // HTTP 요청을 추적한다. 이 추적을 사용하려면 tracing 크레이트를 보라
+    // 요청이 실패하면 다시 시도한다
+        .with(RetryTransientMiddleware::new_with_policy(retry_policy))
+        .build();
+    
+    let res = client
+        .post(format!(
+            "{}/bad_words?censor_character=*",
+            api_layer_url
+        ))
+        .header("apikey", api_key)
+        .body(content)
+        .send()
+        .await
+        .map_err(|e| handle_errors::Error::MiddlewareReqwestAPIError(e))?;
+
+        
+    ...
+
+}
+
+
+...
+
+#[cfg(test)]
+mod profanity_tests {
+    use super::{check_profanity, env};
+
+    use mock_server::{MockServer, OneshotHandler};
+
+    #[tokio::test]
+    async fn run() {
+        let handler = run_mock();
+        censor_profane_words().await;
+        no_profane_words().await;
+        let _ = handler.sender.send(1);
+    }
+
+    fn run_mock() -> OneshotHandler {
+        env::set_var("API_LAYER_URL", "http://127.0.0.1:3030");
+        env::set_var("BAD_WORDS_API_KEY", "YES");
+
+        let socket = "127.0.0.1:3030"
+            .to_string()
+            .parse()
+            .expect("Not a valid address");
+        let mock = MockServer::new(socket);
+        mock.oneshot()
+    }
+
+    async fn censor_profane_words() {
+        let content = "This is a shitty sentence".to_string();
+        let censored_content = check_profanity(content).await;
+        assert_eq!(consored_content.unwrap(), "");
+    }
+}

@@ -1,0 +1,12 @@
+# 코드 11-10 mock-server 프로젝트의 Cargo.toml
+
+[package]
+name = "mock-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1.1.1", features = ["full"] }
+warp = "0.3"
+serde_json = "1.0"
+bytes = "1.1.0"
